@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where in the world?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <h1 class="header__title">Where in the world?</h1>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fa-regular fa-moon" aria-hidden="true"></i>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="controls">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-box__icon" aria-hidden="true"></i>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-box__input"
+          placeholder="Search for a country..."
+          aria-label="Search for a country"
+        />
+      </div>
+
+      <div class="filter">
+        <button class="filter__btn" id="filterBtn" aria-haspopup="listbox" aria-expanded="false">
+          <span id="filterLabel">Filter by Region</span>
+          <i class="fa-solid fa-chevron-down filter__chevron" aria-hidden="true"></i>
+        </button>
+        <ul class="filter__dropdown" id="filterDropdown" role="listbox" aria-label="Filter by region">
+          <li class="filter__option" role="option" data-value="">All</li>
+          <li class="filter__option" role="option" data-value="Africa">Africa</li>
+          <li class="filter__option" role="option" data-value="Americas">America</li>
+          <li class="filter__option" role="option" data-value="Asia">Asia</li>
+          <li class="filter__option" role="option" data-value="Europe">Europe</li>
+          <li class="filter__option" role="option" data-value="Oceania">Oceania</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="countries-grid" id="countriesGrid" aria-live="polite" aria-label="Countries list">
+      <div class="loading" id="loading">
+        <div class="loading__spinner"></div>
+      </div>
+    </div>
+
+    <p class="no-results hidden" id="noResults">No countries found.</p>
+  </main>
+
+  <script src="js/index.js"></script>
+</body>
+</html>
